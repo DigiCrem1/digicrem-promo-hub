@@ -8,7 +8,7 @@ A public entry point for evaluating bounded automation and integration workflows
 | --- | --- | --- |
 | Windows automation (DESCO) | Authorized desktop tasks and independent result readback | [Windows guide](https://digicrem.com/growth/desco) ? [Current billing catalog](https://digicrem.com/api/v1/billing/desco-pricing) |
 | Agent task evidence (ATVSP) | Authority, delegation, acceptance criteria and evidence for agent workflows | [Agent evidence guide](https://digicrem.com/growth/atvsp) |
-| Catalog snapshot comparison (Apify) | Compare two complete customer-owned JSON snapshots; not web crawling | [Catalog guide](https://digicrem.com/growth/apify) ? [Actor listing](https://apify.com/digicrem/digicrem-catalog-delta-intelligence) |
+| Catalog snapshot comparison (Apify) | Compare successive complete customer-owned JSON snapshots; not web crawling | [Catalog guide](https://digicrem.com/growth/apify) ? [Actor listing](https://apify.com/digicrem/digicrem-catalog-delta-intelligence) |
 | REST data quality (RapidAPI) | CSV cleaning and catalog-change integration evaluation | [API guide](https://digicrem.com/growth/rapidapi) |
 | x402 accounting reconciliation | Match payment evidence before producing accounting drafts; integration lab | [Reconciliation guide](https://digicrem.com/growth/x402) |
 | Scoped automation services | Define input, expected output, acceptance criteria and handoff before quoting | [Services guide](https://digicrem.com/services/) |
@@ -20,10 +20,10 @@ Illustrative records, not a provider API payload or a claim of a live customer r
 | SKU | Baseline price | Current price | Expected interpretation |
 | --- | ---: | ---: | --- |
 | A | 100 | 110 | Changed |
-| B | 200 | ? | Removed |
+| B | 200 | ? | Missing; removal requires repeated complete scans |
 | C | ? | 150 | Added |
 
-Use stable product IDs and complete exports. An incomplete supplier export can make a product appear removed incorrectly. Check the Actor's actual input schema and limits before sending data. Review its actual output before modifying inventory.
+Use stable product IDs and complete exports. The first Actor run creates a baseline; submit the later snapshot in a separate run. Removals require at least two complete successful misses. An incomplete supplier export can make a product appear removed incorrectly. Check the Actor's actual input schema and limits before sending data. Review its actual output before modifying inventory.
 
 ## Example: scope an automation pilot
 
