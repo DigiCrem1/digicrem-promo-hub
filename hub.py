@@ -116,13 +116,22 @@ def build_seo_site(registry_path: Path = REGISTRY_PATH, docs_dir: Path = DOCS_DI
             f"<item><title>{name}</title><link>{page_url}</link><description>{pain} ({price})</description><pubDate>{now_rfc}</pubDate></item>"
         )
 
+    growth_nav = ""
+    growth_dir = docs_dir / "growth"
+    if (growth_dir / "index.html").is_file():
+        growth_nav = '<div class="card"><div class="tag">WORKFLOW GUIDES</div><h2><a href="growth/">Six practical automation and integration guides</a></h2><p>Windows automation, agent evidence, catalog changes, API validation, payment reconciliation and scoped implementation.</p><a class="btn" href="growth/">Explore the guides</a></div>'
+        sitemap_urls.append(f"{base_url}/growth/")
+        for growth_page in sorted(growth_dir.glob("*.html")):
+            if growth_page.name != "index.html" and re.fullmatch(r"[a-z0-9-]+\.html", growth_page.name):
+                sitemap_urls.append(f"{base_url}/growth/{growth_page.name}")
+
     index_html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>DigiCrem Autonomous Connectors &amp; AI Agents — Apify, Odoo 18, Zoho, Shopify</title>
 <meta name="description" content="Self-serve AI connectors and economic intelligence engines for GeM/PSU tenders, Odoo 18 ERP, Apify Store, Zoho Marketplace, and Shopify." />
 <style>body{{font-family:system-ui,sans-serif;background:#0b1120;color:#e2e8f0;margin:0;padding:16px;}}.wrap{{max-width:820px;margin:0 auto;}}h1{{color:#38bdf8;font-size:1.5rem;}}.card{{background:#1e293b;border-radius:12px;padding:16px;margin-bottom:12px;}}.tag{{font-size:0.75rem;color:#34d399;font-weight:700;}}h2{{margin:6px 0;font-size:1.08rem;}}h2 a{{color:#f8fafc;text-decoration:none;}}p{{font-size:0.9rem;color:#cbd5e1;}}.btn{{display:inline-block;padding:8px 14px;background:#0ea5e9;color:#0b1120;font-weight:700;border-radius:8px;text-decoration:none;font-size:0.84rem;}}</style>
 </head><body><div class="wrap"><h1>DigiCrem Autonomous Connectors Hub ({len(products)} Live Products)</h1>
 <p>Plug-and-play self-serve connectors across Apify Store, Odoo 18 Apps Store, Zoho Marketplace, and Render/Shopify.</p>
-{''.join(cards_html)}</div></body></html>"""
+{growth_nav}{''.join(cards_html)}</div></body></html>"""
     (docs_dir / "index.html").write_text(index_html, encoding="utf-8")
     (docs_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n", encoding="utf-8")
 
