@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "customer_result": false,
+  "input_sha256": "1acbb283a2af0fb925243edc3e4f63a17a7c1b2d89b049e73a487cbdcb7a86c8",
+  "output_sha256": "4d085443d655cd0ce47289c962cdd21f0b7c0eae426525ceb593ff6899948a69",
+  "input_rows": 4,
+  "output_rows": 2,
+  "duplicate_rows_removed": 2
+}
