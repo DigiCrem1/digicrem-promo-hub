@@ -24,6 +24,13 @@ const doc=root.document, $=id=>doc.getElementById(id);
 const query=new URLSearchParams(root.location.search);
 const chosen=query.get("product"), campaign=query.get("utm_campaign");
 if(products.includes(chosen))$("product").value=chosen;
+if(chosen==="SERVICES"&&query.get("pilot")==="csv-exact-dedup"){
+ $("requirement").value="Remove exact duplicate rows from an authorized CSV file.";
+ $("input").value="One UTF-8 CSV, up to 500 data rows and 8000 bytes. I will provide the sample after scope agreement.";
+ $("output").value="Cleaned UTF-8 CSV, row counts, duplicates removed and result verification evidence.";
+ $("criteria").value="Preserve header and first-seen row order; one occurrence of every exact row; confirm agreed unique-row count.";
+}
+
 let current=null;
 $("brief").addEventListener("submit",event=>{
  event.preventDefault();
