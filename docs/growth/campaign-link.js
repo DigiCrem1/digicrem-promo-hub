@@ -1,0 +1,1 @@
+(function(){ "use strict"; const ref=new URLSearchParams(location.search).get("utm_campaign"); if(!ref||!(/^[a-f0-9]{24}$/).test(ref))return; for(const a of document.querySelectorAll('a[href^="enquiry.html"]')){const u=new URL(a.getAttribute("href"),location.href);u.searchParams.set("utm_campaign",ref);a.href=u.href;} })();

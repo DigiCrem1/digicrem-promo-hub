@@ -14,20 +14,22 @@ function build(v){
  "Available input: "+oneLine(v.input,240,true),
  "Expected output: "+oneLine(v.output,240,true),
  "Acceptance criteria: "+oneLine(v.criteria,240,true),
- "Preferred timeline: "+(oneLine(v.timeline,120,false)||"Flexible"),""].join("\n");
+ "Preferred timeline: "+(oneLine(v.timeline,120,false)||"Flexible"),
+ ...(/^[a-f0-9]{24}$/.test(String(v.campaign||""))?["Campaign reference: "+v.campaign]:[]),""].join("\n");
  return {subject,body,mailto:"mailto:info@digicrem.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)};
 }
 if(typeof module!=="undefined"&&module.exports)module.exports={build,products};
 if(!root.document)return;
 const doc=root.document, $=id=>doc.getElementById(id);
-const chosen=new URLSearchParams(root.location.search).get("product");
+const query=new URLSearchParams(root.location.search);
+const chosen=query.get("product"), campaign=query.get("utm_campaign");
 if(products.includes(chosen))$("product").value=chosen;
 let current=null;
 $("brief").addEventListener("submit",event=>{
  event.preventDefault();
  try {
   const v={};for(const k of ["product","requirement","input","output","criteria","timeline"])v[k]=$(k).value;
-  current=build(v);$("subject").textContent=current.subject;$("body").textContent=current.body;
+  v.campaign=campaign;current=build(v);$("subject").textContent=current.subject;$("body").textContent=current.body;
   $("mail").href=current.mailto;$("preview").hidden=false;$("status").textContent="Draft prepared. Nothing has been sent.";
   $("preview").scrollIntoView({block:"nearest"});
  }catch(error){current=null;$("preview").hidden=true;root.alert(error.message);}

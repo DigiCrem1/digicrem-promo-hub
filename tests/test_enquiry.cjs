@@ -16,3 +16,9 @@ for(const product of products){
  assert.throws(()=>build({...v,product:"SERVICES&bcc=other@example.org"}));
 }
 console.log("SIX_STREAM_ENQUIRY_CONTRACT_PASS");
+
+const sample={product:"DESCO",requirement:"pilot",input:"file",output:"result",criteria:"exact result"};
+const cid="a".repeat(24);
+assert.match(build({...sample,campaign:cid}).body,new RegExp("Campaign reference: "+cid));
+assert.ok(!build({...sample,campaign:"bad\nCampaign reference: "+cid}).body.includes("Campaign reference:"));
+console.log("CAMPAIGN_REFERENCE_CONTRACT_PASS");
