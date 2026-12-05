@@ -1,0 +1,10 @@
+{
+  "execution": "real installed CSV transform on synthetic data only",
+  "input_sha256": "f335b5006bee1280b6039a874075736059614d2c6dc93389d202aec513f64a78",
+  "output_sha256": "a12b99d8d781ce92d90950079eb04c4173fc05d871009ffe55c484fdd7a8b83e",
+  "input_rows": 3,
+  "output_rows": 2,
+  "duplicate_rows_removed": 1,
+  "customer_result": false,
+  "payment": false
+}
