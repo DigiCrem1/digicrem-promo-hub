@@ -6,6 +6,11 @@ function preset(product,pilot){
  const value=Object.prototype.hasOwnProperty.call(presets,pilot)?presets[pilot]:null;
  return value&&value.product===product?{...value}:null;
 }
+const campaignPresets={"bc532ad801222ca11861e4c0":{"product":"RAPIDAPI","requirement":"Assess one PIM catalog API integration.","input":"Two authorized redacted snapshots, stable identifiers and the documented endpoint.","output":"Integration scope, field mapping and a small expected-result fixture.","criteria":"Match selected changed identifiers and values; confirm limits before paid calls."},"e9950ac8d1d6df4f61dbfa3b":{"product":"RAPIDAPI","requirement":"Assess one documented REST endpoint.","input":"Endpoint documentation and one redacted request/response; no keys.","output":"Request/response contract, error handling and acceptance checks.","criteria":"Validate transport, schema and one agreed business output."},"e61b9a62cdaea44ec9cef883":{"product":"SERVICES","requirement":"Remove exact duplicate rows from a customer-owned CSV.","input":"One UTF-8 CSV, up to 500 data rows and 8000 bytes; share sample after agreement.","output":"Cleaned CSV, row counts and output hash.","criteria":"Preserve headers and first-seen order; match expected unique row count."},"f17b9329d035940a90ae11f8":{"product":"SERVICES","requirement":"Review acceptance of one existing automation workflow.","input":"Redacted workflow input, expected output, allowed actions and known failures.","output":"Acceptance matrix and implementation options.","criteria":"Agree representative fixtures, expected state changes and recovery behavior."},"668467499ad4cf896b66cf2b":{"product":"SERVICES","requirement":"Scope a bounded input-to-output integration pilot.","input":"Redacted sample, source and target systems, and permitted actions.","output":"One milestone, deliverable and acceptance test for feasibility review.","criteria":"Correct result on an agreed fixture, failure cases and handover instructions."},"95ca0bda3ecfaf627eccb497":{"product":"SERVICES","requirement":"Scope an exact-row CSV cleanup and handover.","input":"Non-sensitive sample description and expected unique-row count.","output":"Cleaned CSV and verification report, subject to agreed scope.","criteria":"Output matches expected row count and independently checked hash."},"c70b47337eeec41c6889ef2f":{"product":"DESCO","requirement":"Assess one repeatable authorized Windows desktop task.","input":"Target app, paired-device availability, non-sensitive test input and allowed actions.","output":"Bounded pilot scope and independently verifiable expected output.","criteria":"Confirm expected end state, preserve source data and document failure cases."},"f6857bf4a2b2c571a85c6dbf":{"product":"DESCO","requirement":"Assess one cloud-to-Windows workflow handoff.","input":"Orchestrator, authorized input, correlation ID, Windows runner and permitted action.","output":"Handoff scope, result verification and timeout/retry behavior.","criteria":"Traceable handoff and independent expected end-state check on a fixture."}};
+function campaignPreset(product,campaign){
+ const v=Object.prototype.hasOwnProperty.call(campaignPresets,campaign)?campaignPresets[campaign]:null;
+ return v&&v.product===product?{...v}:null;
+}
 function oneLine(value,max,required){
  const text=String(value||"").replace(/\s+/g," ").trim();
  if((required&&!text)||text.length>max)throw new Error("Please complete each required field within its length limit.");
@@ -23,13 +28,13 @@ function build(v){
  ...(/^[a-f0-9]{24}$/.test(String(v.campaign||""))?["Campaign reference: "+v.campaign]:[]),""].join("\n");
  return {subject,body,mailto:"mailto:info@digicrem.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)};
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={build,products,preset};
+if(typeof module!=="undefined"&&module.exports)module.exports={build,products,preset,campaignPreset};
 if(!root.document)return;
 const doc=root.document, $=id=>doc.getElementById(id);
 const query=new URLSearchParams(root.location.search);
 const chosen=query.get("product"), campaign=query.get("utm_campaign");
 if(products.includes(chosen))$("product").value=chosen;
-const initial=preset(chosen,query.get("pilot"));
+const initial=preset(chosen,query.get("pilot"))||campaignPreset(chosen,campaign);
 if(initial)for(const k of ["requirement","input","output","criteria"])$(k).value=initial[k];
 
 let current=null;
