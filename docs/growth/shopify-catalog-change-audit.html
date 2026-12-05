@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog change audit for Shopify agencies | DigiCrem</title>
+<meta name="description" content="A practical, scoped workflow for comparing two customer-owned catalog snapshots.">
+<style>body{font:17px/1.65 system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;color:#182333;background:#f8fafc}main{background:white;padding:28px;border:1px solid #dce3ec;border-radius:12px}h1,h2{line-height:1.25}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f7;padding:16px;border-radius:8px}a{color:#175bb5}.cta{display:inline-block;padding:10px 16px;background:#174c91;color:white;border-radius:6px;text-decoration:none}small{color:#526174}</style></head>
+<body><main><p><a href="./index.html">DigiCrem growth guides</a> / Catalog data</p>
+<h1>Catalog change audit for Shopify agencies</h1>
+<p>When a supplier sends a new catalog export, checking thousands of records manually is slow. A snapshot comparison can isolate the records that need review before an agency updates a storefront.</p>
+<h2>Define the input contract</h2><p>Obtain two complete, authorized JSON catalog exports from the same source and agree a stable identifier, field types, currency, and normalization rules. Keep the originals unchanged. Partial exports cannot reliably prove that a product was removed.</p>
+<h2>Illustrative acceptance fixture</h2><p>These are conceptual records, not the Actor's published request schema. Check the live Actor documentation for the actual input format.</p>
+<pre>Before: SKU-A price 100; SKU-B price 200
+After:  SKU-A price 110; SKU-C price 300
+Expected review: SKU-A changed; SKU-B absent; SKU-C added</pre>
+<p>Confirm whether absence means removal or incomplete source data. Review the actual output against the approved fixture, reject duplicate identifiers, and retain both snapshot references. No storefront write is included in this example.</p>
+<h2>What DigiCrem currently offers</h2><p>The publicly listed Catalog Delta Actor compares customer-supplied catalog snapshots. This is not a website crawler or continuous store monitor. Review current provider pricing before running it. No independent paid production result is claimed here.</p>
+<p><a href="https://apify.com/digicrem/digicrem-catalog-delta-intelligence">Open the Actor documentation</a> &middot; <a href="./catalog-snapshot-diff.html">Read the existing snapshot guide</a></p>
+<p><a class="cta" href="https://digicrem.com/growth/apify?utm_source=digicrem_growth&amp;utm_medium=organic&amp;utm_campaign=b446c75c645eeea7ee4e469c">Explore the scoped catalog comparison</a></p>
+<small>Campaign reference: b446c75c645eeea7ee4e469c</small></main></body></html>
