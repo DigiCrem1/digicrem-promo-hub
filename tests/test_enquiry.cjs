@@ -22,3 +22,20 @@ const cid="a".repeat(24);
 assert.match(build({...sample,campaign:cid}).body,new RegExp("Campaign reference: "+cid));
 assert.ok(!build({...sample,campaign:"bad\nCampaign reference: "+cid}).body.includes("Campaign reference:"));
 console.log("CAMPAIGN_REFERENCE_CONTRACT_PASS");
+
+const {preset}=require("../docs/growth/enquiry.js");
+const pairs=[["SERVICES","csv-exact-dedup"],["RAPIDAPI","api-integration-review"],["ATVSP","agent-workflow-assessment"],["X402","x402-reconciliation-review"]];
+for(const [product,pilot] of pairs){
+ const v=preset(product,pilot);
+ assert.ok(v);assert.equal(v.product,product);
+ const draft=build({...v,campaign:cid});
+ assert.equal(draft.subject,"DigiCrem Growth Enquiry | "+product);
+ assert.match(draft.body,/Campaign reference:/);
+ for(const key of ["requirement","input","output","criteria"])assert.ok(v[key].length>0&&v[key].length<=240);
+ assert.equal(preset("DESCO",pilot),null);
+ v.requirement="Changed";assert.notEqual(preset(product,pilot).requirement,"Changed");
+}
+assert.equal(preset("SERVICES","__proto__"),null);
+assert.equal(preset("SERVICES","constructor"),null);
+assert.equal(preset("SERVICES","unknown"),null);
+console.log("FOUR_SCOPED_PILOT_PRESETS_PASS");
