@@ -1,0 +1,20 @@
+{
+  "evidence_utf8": "deterministic_task_output_v1",
+  "payload": {
+    "action_executed": "catalog_delta_scan",
+    "authority_status": "AUTHORIZED_DELEGATION",
+    "delegation_id": "deleg_doc_001",
+    "evidence_sha256": "629e10f91f10e366d12dc3f6c58faaf155ccc60b41dfeefbc3a0b45b5d786acf",
+    "executed_at_utc": "2026-11-22T12:00:00Z",
+    "parent_agent_id": "agent_principal_digicrem",
+    "protocol_version": "ATVSP-1.0",
+    "receipt_id": "rcpt_doc_example_001",
+    "settlement_amount_dec": "0.250000",
+    "settlement_currency": "USDC",
+    "task_contract_id": "contract_doc_001",
+    "worker_agent_id": "agent_worker_catalog_diff"
+  },
+  "scope": "SYNTHETIC_PUBLIC_TEST_KEY_NOT_IDENTITY_OR_PAYMENT_PROOF",
+  "signature_hex": "ee918697362af575c0a9edc044ccde29b9f88bc44a31f45ccb7df216b0a9bb04355df465bc806888faffa1c6545a9410b0bfa81a2bca35e20d330fff48702307",
+  "signer_public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
+}
