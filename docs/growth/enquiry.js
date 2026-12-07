@@ -11,6 +11,13 @@ function campaignPreset(product,campaign){
  const v=Object.prototype.hasOwnProperty.call(campaignPresets,campaign)?campaignPresets[campaign]:null;
  return v&&v.product===product?{...v}:null;
 }
+function campaignReference(product, campaign, originatingProduct) {
+ const ref=String(campaign||"");
+ if(!/^[a-f0-9]{24}$/.test(ref)||!products.includes(product))return "";
+ if(originatingProduct!==undefined && originatingProduct!==product)return "";
+ const known=Object.prototype.hasOwnProperty.call(campaignPresets,ref)?campaignPresets[ref]:null;
+ return known&&known.product!==product?"":ref;
+}
 function oneLine(value,max,required){
  const text=String(value||"").replace(/\s+/g," ").trim();
  if((required&&!text)||text.length>max)throw new Error("Please complete each required field within its length limit.");
@@ -25,10 +32,10 @@ function build(v){
  "Expected output: "+oneLine(v.output,240,true),
  "Acceptance criteria: "+oneLine(v.criteria,240,true),
  "Preferred timeline: "+(oneLine(v.timeline,120,false)||"Flexible"),
- ...(/^[a-f0-9]{24}$/.test(String(v.campaign||""))?["Campaign reference: "+v.campaign]:[]),""].join("\n");
+ ...(campaignReference(v.product,v.campaign,v.originatingProduct)?["Campaign reference: "+campaignReference(v.product,v.campaign,v.originatingProduct)]:[]),""].join("\n");
  return {subject,body,mailto:"mailto:info@digicrem.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)};
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={build,products,preset,campaignPreset};
+if(typeof module!=="undefined"&&module.exports)module.exports={build,products,preset,campaignPreset,campaignReference};
 if(!root.document)return;
 const doc=root.document, $=id=>doc.getElementById(id);
 const query=new URLSearchParams(root.location.search);
@@ -42,7 +49,7 @@ $("brief").addEventListener("submit",event=>{
  event.preventDefault();
  try {
   const v={};for(const k of ["product","requirement","input","output","criteria","timeline"])v[k]=$(k).value;
-  v.campaign=campaign;current=build(v);$("subject").textContent=current.subject;$("body").textContent=current.body;
+  v.campaign=campaign;v.originatingProduct=chosen;current=build(v);$("subject").textContent=current.subject;$("body").textContent=current.body;
   $("mail").href=current.mailto;$("preview").hidden=false;$("status").textContent="Draft prepared. Nothing has been sent.";
   $("preview").scrollIntoView({block:"nearest"});
  }catch(error){current=null;$("preview").hidden=true;root.alert(error.message);}

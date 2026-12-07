@@ -39,3 +39,28 @@ assert.equal(preset("SERVICES","__proto__"),null);
 assert.equal(preset("SERVICES","constructor"),null);
 assert.equal(preset("SERVICES","unknown"),null);
 console.log("FOUR_SCOPED_PILOT_PRESETS_PASS");
+
+// All known campaign/product combinations and stream switching.
+const {campaignReference,campaignPreset}=require("../docs/growth/enquiry.js");
+const knownCampaigns=["bc532ad801222ca11861e4c0","e9950ac8d1d6df4f61dbfa3b","e61b9a62cdaea44ec9cef883","f17b9329d035940a90ae11f8","668467499ad4cf896b66cf2b","95ca0bda3ecfaf627eccb497","c70b47337eeec41c6889ef2f","f6857bf4a2b2c571a85c6dbf"];
+let count=0;
+for(const campaign of knownCampaigns)for(const product of products){
+ const r=build({...sample,product,campaign,originatingProduct:product});
+ assert.equal(r.body.includes("Campaign reference: "+campaign),!!campaignPreset(product,campaign));count++;
+}
+for(const product of products){
+ assert.equal(campaignReference(product,cid,product),cid);count++;
+ for(const other of products.filter(x=>x!==product)){
+  assert.equal(campaignReference(product,cid,other),"");count++;
+ }
+}
+for(const invalid of ["","xyz","x".repeat(24),null]){
+ assert.equal(campaignReference("DESCO",invalid,"DESCO"),"");count++;
+}
+assert.equal(campaignReference("DESCO",cid,null),"");count++;
+const valid=build({...sample,campaign:cid,originatingProduct:"DESCO"});
+const parsed=new URL(valid.mailto);
+assert.equal(parsed.pathname,"info@digicrem.com");count++;
+assert.equal(parsed.searchParams.get("body"),valid.body);count++;
+assert.equal(valid.subject,"DigiCrem Growth Enquiry | DESCO");count++;
+console.log("CAMPAIGN_ATTRIBUTION_CHECKS_PASS="+count);
