@@ -64,3 +64,13 @@ assert.equal(parsed.pathname,"info@digicrem.com");count++;
 assert.equal(parsed.searchParams.get("body"),valid.body);count++;
 assert.equal(valid.subject,"DigiCrem Growth Enquiry | DESCO");count++;
 console.log("CAMPAIGN_ATTRIBUTION_CHECKS_PASS="+count);
+
+// Current live campaign CTA and quotation draft must agree on the advertised scope.
+for(const [cid,term] of [["668467499ad4cf896b66cf2b","failing CSV or API"],["95ca0bda3ecfaf627eccb497","enquiry-to-CRM"]]){
+ const p=campaignPreset("SERVICES",cid);assert.ok(p.requirement.includes(term));
+ const d=build({...p,campaign:cid,originatingProduct:"SERVICES"});
+ assert.ok(d.body.includes(term));assert.ok(d.body.includes("Campaign reference: "+cid));
+ assert.equal(new URL(d.mailto).searchParams.get("body"),d.body);
+ assert.equal(campaignPreset("DESCO",cid),null);
+}
+console.log("LIVE_CAMPAIGN_SCOPE_MATCH_PASS");
